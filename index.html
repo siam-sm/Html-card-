@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ID Card</title>
+  <style>
+    /* Simple reset */
+	 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* Card container */
+    .id-wrapper {
+      width: 920px;              /* change to suit */
+      max-width: 95%;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 18px 20px rgba(0,0,0,0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top orange header */
+    .id-header {
+      background: #f6941d;
+      color: white;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .id-header .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+    }
+    .id-header h1 {
+      font-size: 36px;
+      letter-spacing: 1px;
+      font-weight:700;
+      margin-left: 6px;
+    }
+
+    /* Main content */
+    .id-body {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      padding: 30px 36px 34px 36px;
+      align-items: start;
+    }
+
+    /* Left info area */
+    .info {
+      padding-right: 10px;
+    }
+    .info .row {
+      display:flex;
+      align-items:center;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .label {
+      min-width: 120px;
+      font-weight: 700;
+      color: #111;
+      font-size: 20px;
+    }
+    .value {
+      font-size: 20px;
+      color: #222;
+      font-weight: 500;
+    }
+
+    /* Right area: photo, name, barcode */
+    .right {
+      text-align: center;
+    }
+    .photo {
+      width: 180px;
+      height: 220px;
+      background: #ddd;
+      margin: 8px auto 18px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display:block; }
+
+    .student-name {
+      font-size: 30px;
+      font-weight: 800;
+      color: #f6941d;
+      margin-bottom: 12px;
+    }
+
+    /* Simple barcode-looking placeholder using linear-gradient stripes */
+    .barcode {
+      width: 100%;
+      height: 52px;
+      max-width: 300px;
+      margin: 6px auto 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #111 0 4px,
+        #fff 4px 8px
+      );
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .barcode .code {
+      position:absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 6px 12px;
+      font-weight:700;
+      border-radius: 3px;
+      letter-spacing: 2px;
+    }
+
+    /* small authorized signature text bottom-left */
+    .authorize {
+      font-size: 14px;
+      color: #444;
+      padding: 18px 36px;
+    }
+
+    /* responsive */
+    @media (max-width: 720px) {
+      .id-body { grid-template-columns: 1fr; }
+      .right { margin-top: 8px; }
+      .label { min-width: 100px; font-size: 16px; }
+      .value { font-size: 16px; }
+      .id-header h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="id-wrapper" role="region" aria-label="Student ID card">
+    <div class="id-header">
+      <div class="logo">🏫</div>
+      <h1>Fa Technical and it institute </h1>
+    </div>
+
+    <div class="id-body">
+      <!-- LEFT: details -->
+      <div class="info">
+        <div class="row">
+          <div class="label">Student Name:</div>
+          <div class="value">: Shamiul Hasan </div>
+        </div>
+        <div class="row">
+          <div class="label">Student ID</div>
+          <div class="value">: 01234</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Course</div>
+          <div class="value">: Cst</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Phone</div>
+          <div class="value">:01713603455</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Session</div>
+          <div class="value">: 21-22</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: photo, name, barcode -->
+      <div class="right">
+        <div class="photo">
+          <!-- change src to your image filename or path -->
+          <img src="WhatsApp Image 2025-06-20 at 20.39.47_df5fee00.jpg" alt="student photo" />
+        </div>
+
+        <div class="student-name">Shamiul Hasan </div>
+
+        <div class="barcode" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+
+    <div class="authorize">Authorize Signature</div>
+  </div>
+</body>
+</html>
